@@ -647,10 +647,12 @@
   .sv-meta { margin-top: 32px; display: grid; gap: 28px; }
   @media (min-width: 768px) {
     .sv-meta { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: var(--gap); }
+    .sv-meta .lead { grid-column: 1/6; }
     .sv-aside { grid-column: 6/9; }
   }
   @media (min-width: 1200px) {
     .sv-meta { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .sv-meta .lead { grid-column: 1/7; }
     .sv-aside { grid-column: 9/13; }
   }
   .sv-aside { display: grid; gap: 6px; align-content: start; }
