@@ -9,6 +9,7 @@ const EN_TO_INTERNAL: Record<string, string> = {
   "thank-you": "gracias",
   privacy: "privacidad",
   terms: "terminos",
+  credits: "creditos",
 };
 const INTERNAL_TO_EN = Object.fromEntries(Object.entries(EN_TO_INTERNAL).map(([en, es]) => [es, en]));
 

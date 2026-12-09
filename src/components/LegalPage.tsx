@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { PageTitle } from "@/components/PageTitle";
+import { SectionBg } from "@/components/bg/SectionBg";
 import { LEGAL, LEGAL_UPDATED, type LegalKey } from "@/content/legal";
 import { isLocale, type Locale } from "@/i18n/config";
 import { formatDate } from "@/lib/format";
@@ -28,18 +29,21 @@ export async function LegalPage({ k, lang }: { k: LegalKey; lang: string }) {
           { name: doc.title[lang], path: href(lang, k) },
         ]}
       />
-      <article className="wrap page-hero article">
-        <header className="article-head">
-          <PageTitle>{doc.title[lang]}</PageTitle>
-          <p className="post-meta">
-            <span>{t.legal.updated}: <time dateTime={LEGAL_UPDATED}>{date}</time></span>
-            <span>{t.legal.draft}</span>
-          </p>
-        </header>
-        <div className="article-body prose prose-bag">
-          <Content />
-        </div>
-      </article>
+      <section className="page-hero">
+        <SectionBg slot={`legal/${k}`} focus="right" eager />
+        <article className="wrap article">
+          <header className="article-head">
+            <PageTitle>{doc.title[lang]}</PageTitle>
+            <p className="post-meta">
+              <span>{t.legal.updated}: <time dateTime={LEGAL_UPDATED}>{date}</time></span>
+              <span>{t.legal.draft}</span>
+            </p>
+          </header>
+          <div className="article-body prose prose-bag">
+            <Content />
+          </div>
+        </article>
+      </section>
     </>
   );
 }

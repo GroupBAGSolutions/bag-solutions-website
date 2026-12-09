@@ -44,9 +44,13 @@ const es = {
     l1: "Soluciones tecnológicas",
     l2hl: "a la medida",
     l2rest: " de tu empresa.",
+    videoLabel: "Animación: un jefe pasa de hojas de cálculo caóticas a un dashboard interactivo",
     lead: "Te ayudamos a vender en línea, atender más rápido y ordenar tu operación con software adaptado a cómo trabaja tu equipo.",
     free: "Diagnóstico gratuito · el código es tuyo",
     artLabel: "Ilustración: una planilla de Excel con errores se transforma en un dashboard profesional",
+    showTitle: "Deja de adivinar: ve tu negocio completo en un solo vistazo",
+    showLead: "Cambia las hojas de cálculo con errores por un tablero profesional que reúne ventas, operación y finanzas, siempre al día. Detectas a tiempo qué vende, qué se frena y dónde se escapa el dinero.",
+    showCta: "Quiero ver mis números así",
   },
   ill: {
     crm: ["Nuevo", "Contacto", "Propuesta", "Ganado", "Meta del mes"],
@@ -124,6 +128,7 @@ const es = {
     terms: "Términos",
     cookies: "Cookies",
     cookieSettings: "Preferencias de cookies",
+    credits: "Créditos de fotos",
     made: "Software a la medida",
   },
   service: {
@@ -204,6 +209,13 @@ const es = {
     ctaTitle: "¿Lo aplicamos a tu empresa?",
     ctaLead: "Agenda un diagnóstico gratuito y te decimos por dónde empezar.",
     relatedService: "Servicio relacionado",
+  },
+  credits: {
+    title: "Créditos de fotos",
+    metaTitle: "Créditos de las fotografías",
+    by: "Foto de",
+    on: "en",
+    view: "Ver foto",
   },
   legal: {
     updated: "Última actualización",

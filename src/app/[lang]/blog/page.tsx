@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { PageTitle } from "@/components/PageTitle";
+import { SectionBg } from "@/components/bg/SectionBg";
 import { ClosingCta } from "@/components/home/Sections";
 import { POSTS } from "@/content/posts";
 import { isLocale, type Locale } from "@/i18n/config";
@@ -34,6 +35,7 @@ export default async function BlogPage({ params }: Props) {
         ]}
       />
       <section className="page-hero">
+        <SectionBg slot="blog/hero" focus="right" eager />
         <div className="wrap">
           <PageTitle>{t.blog.title}</PageTitle>
           <div className="posts">
@@ -53,7 +55,7 @@ export default async function BlogPage({ params }: Props) {
           </div>
         </div>
       </section>
-      <ClosingCta lang={lang} t={t} title={t.blog.ctaTitle} lead={t.blog.ctaLead} />
+      <ClosingCta lang={lang} t={t} title={t.blog.ctaTitle} lead={t.blog.ctaLead} bg="blog/cta" />
     </>
   );
 }

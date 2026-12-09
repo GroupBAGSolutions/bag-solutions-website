@@ -69,9 +69,12 @@
   --ok: #1b6c48; --err: #b42318;
   --nav-glass: rgba(242, 233, 255, 0.86);
   --shadow: 0 1px 2px rgba(37, 19, 77, 0.06), 0 8px 24px rgba(37, 19, 77, 0.06);
+  --sbg-o: 0.08;
 }
-/* ---------- Tema oscuro ---------- */
-[data-theme="dark"] {
+/* ---------- Tema oscuro ----------
+   También aplica al nav mientras flota sobre el hero oscuro del inicio (sin scroll, menú cerrado). */
+[data-theme="dark"],
+html:not(.menu-open):has(.hero-stage) .nav:not(.scrolled) {
   color-scheme: dark;
   --bg: #0b0720; --surface: #1a0f3b; --surface-2: #25134d; --raise: #2e1a5c;
   --line: rgba(209, 184, 255, 0.15); --line-2: #4a3a78;
@@ -83,6 +86,7 @@
   --ok: #35c98e; --err: #ff8a80;
   --nav-glass: rgba(11, 7, 32, 0.82);
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 8px 24px rgba(0, 0, 0, 0.2);
+  --sbg-o: 0.1;
 }
 
 @theme inline {
@@ -215,6 +219,20 @@
       radial-gradient(55% 45% at 88% 0%, rgba(106, 47, 200, 0.18), transparent 70%),
       radial-gradient(45% 40% at 0% 15%, rgba(37, 19, 77, 0.55), transparent 70%);
   }
+  /* Hero del inicio: escenario oscuro (data-theme="dark" en la sección) con el video de fondo.
+     El video ocupa la primera pantalla y se funde hacia abajo; un velo obsidian asegura el contraste. */
+  .hero-stage { isolation: isolate; background: var(--bg); color: var(--ink-2); }
+  .hero-media {
+    position: absolute; inset: 0 0 auto; height: min(100%, 100svh); z-index: -1; overflow: hidden; pointer-events: none;
+    background: #0b0720 url("/assets/video/boss-dashboard-loop-poster.jpg") center / cover no-repeat;
+    -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent 88%); mask-image: linear-gradient(to bottom, #000 50%, transparent 88%);
+  }
+  .hero-media .hero-loop { width: 100%; height: 100%; object-fit: cover; display: block; background: #0b0720; }
+  .hero-media::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(11, 7, 32, 0.82) 0%, rgba(11, 7, 32, 0.6) 50%, rgba(11, 7, 32, 0.45) 100%);
+  }
+  @media (prefers-reduced-motion: reduce) { .hero-media .hero-loop { display: none; } }
   @media (min-width: 768px) { .hero { padding-top: calc(var(--nav-h) + 64px); } }
   .line { display: block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
   .line > span { display: inline-block; }
@@ -239,6 +257,16 @@
   /* ---------- Ilustración del hero: de planilla a dashboard (sin textos) ---------- */
   .hero-art { margin-top: 48px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface-2); overflow: hidden; }
   @media (min-width: 1200px) { .hero-art { margin-top: 64px; } }
+  /* Encabezado de la ilustración: promesa + botón al servicio de dashboards */
+  .hero-show { margin-top: 72px; display: grid; gap: 20px; justify-items: start; }
+  .hero-show-txt { display: grid; gap: 12px; max-width: 62ch; }
+  .hero-show-h { font-size: clamp(26px, 3.2vw, 40px); line-height: 1.12; letter-spacing: -0.025em; color: var(--ink); font-weight: 500; text-wrap: balance; max-width: 22ch; }
+  .hero-show-txt p { color: var(--ink-2); }
+  .hero-show + .hero-art { margin-top: 32px; }
+  @media (min-width: 1200px) {
+    .hero-show { margin-top: 160px; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--gap); }
+    .hero-show + .hero-art { margin-top: 40px; }
+  }
   .hero-art .fx-d { display: none; }
   @media (min-width: 768px) { .hero-art .fx-d { display: block; } .hero-art .fx-m { display: none; } }
   .fx .fx-bg { fill: var(--surface); }
@@ -535,6 +563,76 @@
   .deliv { display: flex; flex-direction: column; gap: 2px; margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--line); }
   .deliv strong { font-weight: 500; color: var(--ink); font-size: 15px; }
 
+  /* Escenario de etapas: ilustración de la etapa activa (escritorio, en la columna fija) o la de cada
+     etapa sobre su texto (móvil). Cada SVG anima sus piezas al activarse; sin animación, estado final. */
+  .pstage { display: none; }
+  .step-art { width: min(100%, 360px); aspect-ratio: 4 / 3; margin-bottom: 8px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); overflow: hidden; }
+  @media (min-width: 1200px) {
+    .step-art { display: none; }
+    /* Cada etapa sostiene su ilustración durante más recorrido de scroll */
+    .steps { gap: 0; }
+    .step { min-height: 62svh; }
+    .step:last-child { min-height: 0; padding-bottom: 8px; }
+    .pstage {
+      display: block; position: relative; margin-top: 24px; width: 100%; aspect-ratio: 4 / 3; max-height: calc(100svh - var(--nav-h) - 300px);
+      border: 1px solid var(--line); border-radius: var(--r); background: color-mix(in srgb, var(--surface) 88%, transparent); overflow: hidden;
+    }
+    .pstage .pa { position: absolute; inset: 0; opacity: 0; transform: translateY(18px) scale(0.97); transition: opacity 0.9s var(--ease-out), transform 1.4s var(--ease-out); }
+    .pstage .pa.on { opacity: 1; transform: none; transition-delay: 0.25s; }
+  }
+  .pa .pa-flag { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 5 4; }
+  .pa .pa-lens { transform: translate(310px, 88px); }
+  .pa .pa-cursor { transform: translate(286px, 140px); }
+  .pa .pa-knob { transform: translateX(52px); }
+  .pa .pa-ring { fill: none; stroke: var(--accent); stroke-width: 2; opacity: 0; }
+  .pa .pa-lit { fill: var(--accent); }
+  .pa .pa-pk { opacity: 0; }
+  .pa .pa-orbit { transform-box: view-box; transform-origin: 200px 150px; }
+  .pa .pa-leaf { transform-origin: 50% 100%; }
+  .pa .d { stroke-dasharray: 1; }
+  .pa .grow { transform-origin: left center; }
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.pstage .pa.on, .step.on .pa) .d { animation: paDraw 1.5s var(--ease-out) var(--t, 0s) both; }
+    :is(.pstage .pa.on, .step.on .pa) .d.pa-slow { animation-duration: 2.8s; }
+    :is(.pstage .pa.on, .step.on .pa) :is(.pop, .pa-flag, .pa-leaf) { animation: paPop 1.1s var(--ease-out) var(--t, 0s) both; }
+    :is(.pstage .pa.on, .step.on .pa) .grow { animation: paGrow 1.2s var(--ease-out) var(--t, 0s) both; }
+    :is(.pstage .pa.on, .step.on .pa) .pa-lens { animation: paLens 7s ease-in-out infinite both; }
+    :is(.pstage .pa.on, .step.on .pa) .pa-cursor { animation: paCursor 4.5s var(--ease-out) 0.4s infinite both; }
+    :is(.pstage .pa.on, .step.on .pa) .pa-caret { animation: paBlink 1s steps(1) infinite; }
+    :is(.pstage .pa.on, .step.on .pa) .pa-pk { animation: paPk 2.4s linear var(--t, 0s) infinite both; }
+    :is(.pstage .pa.on, .step.on .pa) .pa-on { animation: paFade 0.5s ease var(--t, 0s) both; }
+    :is(.pstage .pa.on, .step.on .pa) .pa-knob { animation: paKnob 0.9s var(--ease-out) var(--t, 0s) both; }
+    :is(.pstage .pa.on, .step.on .pa) .pa-ring { animation: paRing 2.2s var(--ease-out) var(--t, 0s) infinite; }
+    :is(.pstage .pa.on, .step.on .pa) .pa-lit { animation: paLit 0.6s ease var(--t, 0s) both; }
+    :is(.pstage .pa.on, .step.on .pa) .pa-orbit { animation: paSpin 9s linear infinite; }
+  }
+  @keyframes paDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes paPop { from { opacity: 0; transform: scale(0.4); } }
+  @keyframes paGrow { from { transform: scaleX(0); } }
+  @keyframes paFade { from { opacity: 0; } }
+  @keyframes paLit { from { fill: var(--line-2); } }
+  @keyframes paBlink { 50% { opacity: 0; } }
+  @keyframes paSpin { to { transform: rotate(360deg); } }
+  @keyframes paKnob { from { transform: translateX(0); } }
+  @keyframes paRing { 0% { opacity: 0.8; transform: scale(0.6); } 100% { opacity: 0; transform: scale(1.5); } }
+  @keyframes paPk { 0% { opacity: 0; transform: translateX(0); } 12%, 85% { opacity: 1; } 100% { opacity: 0; transform: translateX(92px); } }
+  @keyframes paLens {
+    0%, 100% { transform: translate(90px, 88px); }
+    16% { transform: translate(200px, 88px); }
+    33% { transform: translate(310px, 88px); }
+    50% { transform: translate(310px, 208px); }
+    66% { transform: translate(200px, 208px); }
+    83% { transform: translate(90px, 208px); }
+  }
+  @keyframes paCursor {
+    0% { transform: translate(150px, 250px); opacity: 0; }
+    10% { opacity: 1; }
+    45% { transform: translate(286px, 140px); }
+    52% { transform: translate(286px, 140px) scale(0.85); }
+    58%, 85% { transform: translate(286px, 140px) scale(1); opacity: 1; }
+    100% { transform: translate(286px, 140px); opacity: 0; }
+  }
+
   /* ---------- Nosotros ---------- */
   .about { padding-top: var(--sec); }
   .about-grid { display: grid; gap: 24px; }
@@ -636,8 +734,8 @@
   .crumbs a { color: var(--ink-2); transition: color 0.2s; }
   .crumbs a:hover { color: var(--ink); }
   .crumbs li + li::before { content: "/"; margin-right: 10px; color: var(--line-2); }
-  .crumbs-bar + .page-hero, .crumbs-bar + .ct { padding-top: 32px; }
-  @media (min-width: 768px) { .crumbs-bar + .page-hero, .crumbs-bar + .ct { padding-top: 48px; } }
+  .crumbs-bar + .page-hero, .crumbs-bar + .ct-sec > .ct { padding-top: 32px; }
+  @media (min-width: 768px) { .crumbs-bar + .page-hero, .crumbs-bar + .ct-sec > .ct { padding-top: 48px; } }
 
   /* Título de página: máximo 2 líneas. Tamaño = ancho del contenedor × 3.3 / caracteres, tope --fs-h1
      (3.4 medido como límite seguro en 360-1440px para todos los títulos ES/EN). */
@@ -755,6 +853,68 @@
   .us-photo figcaption { font: 400 12px/1.4 var(--f-mono); color: var(--ink-3); }
   .us-photo figcaption a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 2px; }
   .us-photo figcaption a:hover { color: var(--ink); }
+
+  /* ---------- Fondos fotográficos de sección (SectionBg + Unsplash) ----------
+     Foto desaturada en origen, opacidad muy baja (--sbg-o) y apenas desenfocada: textura, no imagen.
+     Máscara doble: bordes superior/inferior difuminados y foco lateral según data-focus,
+     para que la foto nunca compita con el texto. Deriva vertical con el scroll (MotionRoot). */
+  section:has(> .sbg) { isolation: isolate; }
+  .sbg {
+    --sbg-edge: linear-gradient(to bottom, transparent 0, #000 16%, #000 84%, transparent 100%);
+    --sbg-mask: linear-gradient(to left, #000 0, rgba(0, 0, 0, 0.45) 30%, transparent 62%);
+    position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+    opacity: var(--sbg-o);
+    -webkit-mask-image: var(--sbg-edge), var(--sbg-mask); -webkit-mask-composite: source-in;
+    mask-image: var(--sbg-edge), var(--sbg-mask); mask-composite: intersect;
+    transition: opacity 1.6s var(--ease-out);
+  }
+  .sbg[data-focus="left"] { --sbg-mask: linear-gradient(to right, #000 0, rgba(0, 0, 0, 0.45) 30%, transparent 62%); }
+  .sbg[data-focus="center"] { --sbg-mask: radial-gradient(ellipse 60% 70% at 50% 50%, #000 10%, transparent 70%); }
+  .sbg[data-focus="top"] { --sbg-mask: linear-gradient(to bottom, #000 0, rgba(0, 0, 0, 0.4) 30%, transparent 60%); }
+  .sbg-in { position: absolute; inset: -72px 0; will-change: transform; }
+  .sbg img { display: block; width: 100%; height: 100%; object-fit: cover; filter: blur(1.5px); transform: scale(1.04); transition: transform 2.2s var(--ease-out); }
+  @media (prefers-reduced-motion: no-preference) {
+    .sbg { animation: sbgIn 1.6s var(--ease-out) backwards; }
+  }
+  @keyframes sbgIn { from { opacity: 0; } }
+
+  /* ---------- Coreografía de scroll (MotionRoot añade html.motion y .in / .done) ----------
+     Base: sube y aparece. Títulos: emergen desde una línea invisible (clip). Tarjetas: suben
+     con leve escala. Filas con línea superior: la línea se dibuja de izquierda a derecha.
+     Fondos: aparecen y se asientan. Solo transform, opacity y clip-path. */
+  html.motion [data-reveal]:not(.in) { opacity: 0; transform: translateY(28px); }
+  html.motion [data-reveal]:not(.done) {
+    transition: opacity 0.9s var(--ease-out), transform 1.1s var(--ease-out), clip-path 1.1s var(--ease-out);
+    transition-delay: calc(var(--rd, 0) * 90ms);
+  }
+  html.motion :is(.h2, .giant)[data-reveal]:not(.in) { opacity: 1; clip-path: inset(0 0 100% 0); transform: translateY(0.35em); }
+  html.motion :is(.h2, .giant)[data-reveal].in { clip-path: inset(-0.2em -0.1em -0.3em -0.1em); }
+  html.motion :is(.card, .post-card)[data-reveal]:not(.in) { transform: translateY(48px) scale(0.97); }
+  html.motion :is(.incl-grid li, .tiers li, .values li, .faq-item)[data-reveal] { position: relative; border-top-color: transparent; }
+  html.motion :is(.incl-grid li, .tiers li, .values li, .faq-item)[data-reveal]::before {
+    content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--line);
+    transform: scaleX(0); transform-origin: left; transition: transform 1.2s var(--ease-out) calc(var(--rd, 0) * 90ms + 120ms);
+  }
+  html.motion :is(.incl-grid li, .tiers li, .values li, .faq-item)[data-reveal].in::before { transform: scaleX(1); }
+  html.motion .sbg:not(.in) { opacity: 0; }
+  html.motion .sbg:not(.in) img { transform: scale(1.14); }
+
+  /* Título de cada página interna: emerge al cargar */
+  @media (prefers-reduced-motion: no-preference) {
+    .pt-h { animation: ptRise 1.1s var(--ease-out) both; }
+  }
+  @keyframes ptRise {
+    from { clip-path: inset(0 0 100% 0); transform: translateY(0.4em); }
+    to { clip-path: inset(-0.2em -0.1em -0.3em -0.1em); transform: none; }
+  }
+
+  /* ---------- Créditos de fotos ---------- */
+  .credits { margin-top: 40px; display: grid; gap: 0 var(--gap); }
+  @media (min-width: 768px) { .credits { grid-template-columns: 1fr 1fr; } }
+  .credits li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; padding: 14px 0; border-top: 1px solid var(--line); font-size: 15px; }
+  .credits a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+  .credits a:hover { text-decoration-color: currentColor; }
+  .credits .credits-view { margin-left: auto; font: 400 12px/1.4 var(--f-mono); color: var(--accent-ink); }
 
   /* ---------- Consentimiento de cookies ---------- */
   .consent {
