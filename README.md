@@ -95,6 +95,8 @@ Copia `.env.example` a `.env.local`. **Ninguna es obligatoria para desarrollar**
 | `NEXT_PUBLIC_GA_ID` | ID de Google Analytics 4 (opcional) |
 | `NEXT_PUBLIC_META_PIXEL_ID` | ID del Meta Pixel (opcional) |
 | `NEXT_PUBLIC_GSC_VERIFICATION` | Verificación de Google Search Console por meta tag (opcional) |
+| `UNSPLASH_ACCESS_KEY` | Clave de acceso de la API de [Unsplash](https://unsplash.com/developers). Sin ella no se piden fotos (opcional) |
+| `UNSPLASH_APP_ID` / `UNSPLASH_SECRET_KEY` | ID y clave secreta de la app en Unsplash. La secreta solo hace falta para OAuth de usuarios (opcional) |
 
 > [!IMPORTANT]
 > Sin `RESEND_API_KEY`, en desarrollo el formulario muestra la solicitud en la consola y responde como enviada. En producción devuelve un error y ofrece WhatsApp como alternativa.
@@ -121,9 +123,24 @@ src/
 │   ├── posts.ts                # Metadatos del blog
 │   └── blog/ legal/            # Cuerpos MDX por idioma
 ├── i18n/                       # Idiomas, rutas traducidas y textos de la interfaz
-├── lib/                        # SEO, validación del formulario y utilidades
+├── lib/                        # SEO, validación del formulario, cliente de Unsplash y utilidades
 └── proxy.ts                    # Redirección por idioma y reescritura de rutas en inglés
 ```
+
+## Fotos de Unsplash
+
+`src/lib/unsplash.ts` consulta la API desde el servidor (la clave nunca llega al navegador) y `UnsplashPhoto` muestra la foto con su atribución:
+
+```tsx
+import { UnsplashPhoto } from "@/components/unsplash/UnsplashPhoto";
+
+<UnsplashPhoto lang={lang} query="oficina equipo" orientation="landscape" sizes="(min-width: 1200px) 50vw, 100vw" />
+<UnsplashPhoto lang={lang} id="ID_DE_LA_FOTO" alt="Texto alternativo propio" />
+```
+
+- Las respuestas se guardan en caché en el build, así que las páginas siguen siendo estáticas. Pasa `revalidate` a `searchPhotos` o `getPhoto` si quieres que se refresquen.
+- Siguiendo las pautas de Unsplash, las imágenes se cargan directo desde `images.unsplash.com`, cada foto lleva la atribución al fotógrafo y a Unsplash, y su uso se registra con `trackDownload`.
+- La app de Unsplash empieza en modo demo, con 50 peticiones por hora. Antes de publicar conviene solicitar el modo producción en el panel de Unsplash.
 
 ## Rutas e idiomas
 
