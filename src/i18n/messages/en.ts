@@ -15,7 +15,7 @@ const en: Dict = {
       "process automation",
       "business dashboards",
     ],
-    ogAlt: "BAG Solutions: technology solutions tailored to your business",
+    ogAlt: "BAG Solutions: technology solutions built around your business",
   },
   a11y: {
     skip: "Skip to content",
@@ -44,11 +44,15 @@ const en: Dict = {
   },
   hero: {
     l1: "Technology solutions",
-    l2hl: "tailored",
-    l2rest: " to your business.",
+    l2hl: "built around",
+    l2rest: " your business.",
+    videoLabel: "Animation: a manager goes from chaotic spreadsheets to an interactive dashboard",
     lead: "We help you sell online, respond faster and organize your operation with software shaped around how your team works.",
     free: "Free assessment · you own the code",
     artLabel: "Illustration: an error-filled Excel spreadsheet turns into a professional dashboard",
+    showTitle: "Stop guessing: see your whole business at a glance",
+    showLead: "Swap error-ridden spreadsheets for a professional dashboard that brings sales, operations and finance together, always up to date. Spot in time what sells, what stalls and where the money slips away.",
+    showCta: "Show me my numbers like this",
   },
   ill: {
     crm: ["New", "Contact", "Proposal", "Won", "Monthly goal"],
@@ -126,6 +130,7 @@ const en: Dict = {
     terms: "Terms",
     cookies: "Cookies",
     cookieSettings: "Cookie preferences",
+    credits: "Photo credits",
     made: "Tailor-made software",
   },
   service: {
@@ -206,6 +211,13 @@ const en: Dict = {
     ctaTitle: "Shall we apply it to your company?",
     ctaLead: "Book a free assessment and we’ll tell you where to start.",
     relatedService: "Related service",
+  },
+  credits: {
+    title: "Photo credits",
+    metaTitle: "Photo credits",
+    by: "Photo by",
+    on: "on",
+    view: "View photo",
   },
   legal: {
     updated: "Last updated",

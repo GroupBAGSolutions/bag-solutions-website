@@ -50,7 +50,6 @@ export function Header({ lang, t }: { lang: Locale; t: Pick<Dict, "nav" | "a11y"
 
   const links = [
     { href: href(lang, "services"), label: t.nav.services },
-    { href: `${href(lang, "home")}#process`, label: t.nav.process },
     { href: href(lang, "about"), label: t.nav.about },
     { href: href(lang, "blog"), label: t.nav.blog },
   ];

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { BlogPosting, WithContext } from "schema-dts";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { PageTitle } from "@/components/PageTitle";
+import { SectionBg } from "@/components/bg/SectionBg";
 import { JsonLd } from "@/components/JsonLd";
 import { ClosingCta } from "@/components/home/Sections";
 import { POSTS, postBySlug } from "@/content/posts";
@@ -74,23 +75,26 @@ export default async function PostPage({ params }: Props) {
           { name: p.title[lang], path: postHref(lang, p.id) },
         ]}
       />
-      <article className="wrap page-hero article">
-        <header className="article-head">
-          <PageTitle>{p.title[lang]}</PageTitle>
-          <p className="lead">{p.description[lang]}</p>
-          <p className="post-meta">
-            <span>{t.blog.published} <time dateTime={p.published}>{formatDate(p.published, lang)}</time></span>
-            <span>{p.minutes[lang]} {t.blog.minutes}</span>
-            <span>
-              {t.blog.relatedService}: <Link href={serviceHref(lang, svc.id)} style={{ color: "var(--accent-ink)" }}>{svc.name[lang]}</Link>
-            </span>
-          </p>
-        </header>
-        <div className="article-body prose prose-bag">
-          <Body />
-        </div>
-      </article>
-      <ClosingCta lang={lang} t={t} title={t.blog.ctaTitle} lead={t.blog.ctaLead} />
+      <section className="page-hero">
+        <SectionBg slot={`post/${p.id}/article`} focus="right" eager />
+        <article className="wrap article">
+          <header className="article-head">
+            <PageTitle>{p.title[lang]}</PageTitle>
+            <p className="lead">{p.description[lang]}</p>
+            <p className="post-meta">
+              <span>{t.blog.published} <time dateTime={p.published}>{formatDate(p.published, lang)}</time></span>
+              <span>{p.minutes[lang]} {t.blog.minutes}</span>
+              <span>
+                {t.blog.relatedService}: <Link href={serviceHref(lang, svc.id)} style={{ color: "var(--accent-ink)" }}>{svc.name[lang]}</Link>
+              </span>
+            </p>
+          </header>
+          <div className="article-body prose prose-bag">
+            <Body />
+          </div>
+        </article>
+      </section>
+      <ClosingCta lang={lang} t={t} title={t.blog.ctaTitle} lead={t.blog.ctaLead} bg={`post/${p.id}/cta`} />
       <JsonLd data={ld} />
     </>
   );

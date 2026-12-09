@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { PageTitle } from "@/components/PageTitle";
+import { SectionBg } from "@/components/bg/SectionBg";
 import { ClosingCta, ProcessSection, ServiceCards } from "@/components/home/Sections";
 import { isLocale, type Locale } from "@/i18n/config";
 import { getDict } from "@/i18n/dictionaries";
@@ -29,13 +30,14 @@ export default async function ServicesPage({ params }: Props) {
         ]}
       />
       <section className="page-hero">
+        <SectionBg slot="services/hero" focus="right" eager />
         <div className="wrap">
           <PageTitle>{t.services.indexTitle}</PageTitle>
           <ServiceCards lang={lang} t={t} as="h2" />
         </div>
       </section>
-      <ProcessSection t={t} />
-      <ClosingCta lang={lang} t={t} />
+      <ProcessSection t={t} bg="services/process" />
+      <ClosingCta lang={lang} t={t} bg="services/cta" />
     </>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { PageTitle } from "@/components/PageTitle";
+import { SectionBg } from "@/components/bg/SectionBg";
 import { AboutSection, ClosingCta, FaqSection, ProcessSection } from "@/components/home/Sections";
 import { JsonLd } from "@/components/JsonLd";
 import { isLocale, type Locale } from "@/i18n/config";
@@ -31,12 +32,14 @@ export default async function AboutPage({ params }: Props) {
         ]}
       />
       <section className="page-hero">
+        <SectionBg slot="about/hero" focus="right" eager />
         <div className="wrap">
           <PageTitle>{t.nav.about}</PageTitle>
         </div>
       </section>
-      <AboutSection t={t} />
+      <AboutSection t={t} bg="about/about" />
       <section className="sv-sec" aria-labelledby="no-title">
+        <SectionBg slot="about/values" focus="left" />
         <div className="wrap">
           <h2 className="h2" id="no-title" data-reveal="">{t.about.noTitle}</h2>
           <ul className="incl-grid">
@@ -46,9 +49,9 @@ export default async function AboutPage({ params }: Props) {
           </ul>
         </div>
       </section>
-      <ProcessSection t={t} id="process" />
-      <FaqSection title={t.faq.title} items={faq} />
-      <ClosingCta lang={lang} t={t} />
+      <ProcessSection t={t} id="process" bg="about/process" />
+      <FaqSection title={t.faq.title} items={faq} bg="about/faq" />
+      <ClosingCta lang={lang} t={t} bg="about/cta" />
       <JsonLd data={faqLd(faq)} />
     </>
   );

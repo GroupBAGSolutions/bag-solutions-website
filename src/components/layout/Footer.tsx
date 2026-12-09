@@ -31,7 +31,6 @@ export function Footer({ lang, t }: { lang: Locale; t: Dict }) {
           <nav className="ft-col" aria-label={t.footer.company}>
             <h2>{t.footer.company}</h2>
             <ul>
-              <li><Link href={`${href(lang, "home")}#process`}>{t.nav.process}</Link></li>
               <li><Link href={href(lang, "about")}>{t.nav.about}</Link></li>
               <li><Link href={href(lang, "blog")}>{t.nav.blog}</Link></li>
               <li><Link href={href(lang, "contact")}>{t.cta.primary}</Link></li>
@@ -65,6 +64,7 @@ export function Footer({ lang, t }: { lang: Locale; t: Dict }) {
             <Link href={href(lang, "privacy")}>{t.footer.privacy}</Link>
             <Link href={href(lang, "terms")}>{t.footer.terms}</Link>
             <Link href={href(lang, "cookies")}>{t.footer.cookies}</Link>
+            <Link href={href(lang, "credits")}>{t.footer.credits}</Link>
             <CookieSettingsButton label={t.footer.cookieSettings} />
           </nav>
         </div>

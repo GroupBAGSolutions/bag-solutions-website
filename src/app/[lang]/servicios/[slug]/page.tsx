@@ -5,6 +5,7 @@ import { ArrowUpRight, Check } from "lucide-react";
 import type { Service as ServiceLd, WithContext } from "schema-dts";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { PageTitle } from "@/components/PageTitle";
+import { SectionBg } from "@/components/bg/SectionBg";
 import { JsonLd } from "@/components/JsonLd";
 import { ServiceDemo } from "@/components/demos/Demos";
 import { ErpBuilder } from "@/components/demos/ErpBuilder";
@@ -79,6 +80,7 @@ export default async function ServicePage({ params }: Props) {
         ]}
       />
       <section className="page-hero">
+        <SectionBg slot={`svc/${s.id}/hero`} focus="right" eager />
         <div className="wrap">
           <PageTitle>{s.seoTitle[lang]}</PageTitle>
           <div className="sv-meta">
@@ -104,6 +106,7 @@ export default async function ServicePage({ params }: Props) {
       </section>
 
       <section className="sv-sec" aria-labelledby="inc-title">
+        <SectionBg slot={`svc/${s.id}/incl`} focus="left" />
         <div className="wrap">
           <h2 className="h2" id="inc-title" data-reveal="">{t.service.includes}</h2>
           <ul className="incl-grid">
@@ -119,6 +122,7 @@ export default async function ServicePage({ params }: Props) {
 
       {s.tiers && (
         <section className="sv-sec" aria-labelledby="tiers-title">
+          <SectionBg slot={`svc/${s.id}/tiers`} focus="top" />
           <div className="wrap">
             <div className="sec-head">
               <h2 className="h2" id="tiers-title" data-reveal="">{t.service.tiers}</h2>
@@ -139,16 +143,17 @@ export default async function ServicePage({ params }: Props) {
         </section>
       )}
 
-      <FaqSection id="service-faq" title={`${t.service.faq} ${s.name[lang]}`} items={faq} />
+      <FaqSection id="service-faq" title={`${t.service.faq} ${s.name[lang]}`} items={faq} bg={`svc/${s.id}/faq`} />
 
       <section className="sv-sec sv-others" aria-labelledby="others-title">
+        <SectionBg slot={`svc/${s.id}/others`} focus="right" />
         <div className="wrap">
           <h2 className="h2" id="others-title" data-reveal="">{t.service.others}</h2>
           <ServiceCards lang={lang} t={t} exclude={s.id} />
         </div>
       </section>
 
-      <ClosingCta lang={lang} t={t} />
+      <ClosingCta lang={lang} t={t} bg={`svc/${s.id}/cta`} />
       <JsonLd data={[ld, faqLd(faq)]} />
     </>
   );

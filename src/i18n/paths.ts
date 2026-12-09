@@ -13,6 +13,7 @@ export const SEG = {
   terms: { es: "terminos", en: "terms" },
   cookies: { es: "cookies", en: "cookies" },
   blog: { es: "blog", en: "blog" },
+  credits: { es: "creditos", en: "credits" },
 } as const satisfies Record<string, Record<Locale, string>>;
 
 export type PageKey = "home" | keyof typeof SEG;

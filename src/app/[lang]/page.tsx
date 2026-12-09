@@ -20,10 +20,10 @@ export default async function Home({ params }: Props) {
     <>
       <Hero lang={lang} t={t} />
       <ServicesSection lang={lang} t={t} />
-      <ProcessSection t={t} />
-      <AboutSection t={t} />
-      <FaqSection title={t.faq.title} lead={t.faq.lead} items={t.faq.items} />
-      <ClosingCta lang={lang} t={t} />
+      <ProcessSection t={t} bg="home/process" />
+      <AboutSection t={t} bg="home/about" />
+      <FaqSection title={t.faq.title} lead={t.faq.lead} items={t.faq.items} bg="home/faq" />
+      <ClosingCta lang={lang} t={t} bg="home/cta" />
       <JsonLd data={faqLd(t.faq.items)} />
     </>
   );
