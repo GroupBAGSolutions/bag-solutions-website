@@ -15,7 +15,7 @@ const en: Dict = {
       "process automation",
       "business dashboards",
     ],
-    ogAlt: "BAG Solutions: technology solutions tailored to your business",
+    ogAlt: "BAG Solutions: technology solutions built around your business",
   },
   a11y: {
     skip: "Skip to content",
@@ -44,11 +44,15 @@ const en: Dict = {
   },
   hero: {
     l1: "Technology solutions",
-    l2hl: "tailored",
-    l2rest: " to your business.",
+    l2hl: "built around",
+    l2rest: " your business.",
+    videoLabel: "Animation: a manager goes from chaotic spreadsheets to an interactive dashboard",
     lead: "We help you sell online, respond faster and organize your operation with software shaped around how your team works.",
     free: "Free assessment · you own the code",
     artLabel: "Illustration: an error-filled Excel spreadsheet turns into a professional dashboard",
+    showTitle: "Stop guessing: see your whole business at a glance",
+    showLead: "Swap error-ridden spreadsheets for a professional dashboard that brings sales, operations and finance together, always up to date. Spot in time what sells, what stalls and where the money slips away.",
+    showCta: "Show me my numbers like this",
   },
   ill: {
     crm: ["New", "Contact", "Proposal", "Won", "Monthly goal"],
@@ -59,11 +63,8 @@ const en: Dict = {
   },
   services: {
     title: "What we do",
-    lead: "Six services across three pillars: digital presence, smart sales, and operations and data.",
     more: "Learn more",
     indexTitle: "Tailor-made technology services",
-    indexLead:
-      "Every service comes in three tiers: Essential, Professional and Enterprise. The ERP is built by modules. Pick a service to try an interactive demo.",
     indexMetaTitle: "Services: web, AI agents, CRM, ERP, automation and dashboards",
     indexMetaDescription:
       "Web ecosystems, AI sales agents, CRM, modular ERP, process automation and interactive dashboards. Demos and a free assessment.",
@@ -93,8 +94,6 @@ const en: Dict = {
     metaTitle: "About us: a custom software development team",
     metaDescription:
       "We are BAG Solutions, a custom software development team in Valencia, Venezuela. We build from scratch and our clients own the code.",
-    pageLead:
-      "We build software from scratch for companies that need to organize their operations. We work remotely and meet in person in Valencia, Carabobo.",
     how: "How we work",
     noTitle: "What we don’t do",
     no: [
@@ -131,6 +130,7 @@ const en: Dict = {
     terms: "Terms",
     cookies: "Cookies",
     cookieSettings: "Cookie preferences",
+    credits: "Photo credits",
     made: "Tailor-made software",
   },
   service: {
@@ -143,7 +143,7 @@ const en: Dict = {
     tierCta: "Ask about this tier",
     includes: "What’s included",
     faq: "Questions about",
-    next: "Next service",
+    others: "Other services",
     ownership: "Built from scratch. You own the code and all access.",
   },
   contact: {
@@ -151,7 +151,6 @@ const en: Dict = {
     metaDescription:
       "Tell us how your company works and we’ll suggest where to start. Free assessment for web, AI agents, CRM, ERP, automation and dashboards.",
     title: "Request your free assessment",
-    lead: "Tell us how your company works today. We’ll review your case and suggest where to start, at no cost.",
     email: "Email",
     phone: "WhatsApp",
     location: "Location",
@@ -203,7 +202,6 @@ const en: Dict = {
   },
   blog: {
     title: "Blog",
-    lead: "Clear guides to decide what software your company needs and how to implement it.",
     metaTitle: "Blog: CRM, ERP and automation for businesses",
     metaDescription:
       "Practical guides on custom CRM, ERP for small businesses and process automation, written by the BAG Solutions team.",
@@ -213,6 +211,13 @@ const en: Dict = {
     ctaTitle: "Shall we apply it to your company?",
     ctaLead: "Book a free assessment and we’ll tell you where to start.",
     relatedService: "Related service",
+  },
+  credits: {
+    title: "Photo credits",
+    metaTitle: "Photo credits",
+    by: "Photo by",
+    on: "on",
+    view: "View photo",
   },
   legal: {
     updated: "Last updated",

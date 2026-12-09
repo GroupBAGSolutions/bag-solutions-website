@@ -44,9 +44,13 @@ const es = {
     l1: "Soluciones tecnológicas",
     l2hl: "a la medida",
     l2rest: " de tu empresa.",
+    videoLabel: "Animación: un jefe pasa de hojas de cálculo caóticas a un dashboard interactivo",
     lead: "Te ayudamos a vender en línea, atender más rápido y ordenar tu operación con software adaptado a cómo trabaja tu equipo.",
     free: "Diagnóstico gratuito · el código es tuyo",
     artLabel: "Ilustración: una planilla de Excel con errores se transforma en un dashboard profesional",
+    showTitle: "Deja de adivinar: ve tu negocio completo en un solo vistazo",
+    showLead: "Cambia las hojas de cálculo con errores por un tablero profesional que reúne ventas, operación y finanzas, siempre al día. Detectas a tiempo qué vende, qué se frena y dónde se escapa el dinero.",
+    showCta: "Quiero ver mis números así",
   },
   ill: {
     crm: ["Nuevo", "Contacto", "Propuesta", "Ganado", "Meta del mes"],
@@ -57,11 +61,8 @@ const es = {
   },
   services: {
     title: "Qué hacemos",
-    lead: "Seis servicios en tres pilares: presencia digital, ventas inteligentes y operación y datos.",
     more: "Saber más",
     indexTitle: "Servicios de tecnología a la medida",
-    indexLead:
-      "Cada servicio se ofrece en tres niveles: Esencial, Profesional y Empresarial. El ERP se arma por módulos. Elige un servicio para ver una demo interactiva.",
     indexMetaTitle: "Servicios: web, agentes de IA, CRM, ERP, automatización y dashboards",
     indexMetaDescription:
       "Ecosistemas web, agentes de ventas con IA, CRM, ERP por módulos, automatización de procesos y dashboards interactivos. Demos y diagnóstico gratuito.",
@@ -91,8 +92,6 @@ const es = {
     metaTitle: "Nosotros: equipo de desarrollo de software a medida",
     metaDescription:
       "Somos BAG Solutions, un equipo de desarrollo de software a medida en Valencia, Venezuela. Construimos desde cero y el código es del cliente.",
-    pageLead:
-      "Desarrollamos software desde cero para empresas que necesitan ordenar su operación. Trabajamos de forma remota y nos reunimos en persona en Valencia, Carabobo.",
     how: "Cómo trabajamos",
     noTitle: "Lo que no hacemos",
     no: [
@@ -129,6 +128,7 @@ const es = {
     terms: "Términos",
     cookies: "Cookies",
     cookieSettings: "Preferencias de cookies",
+    credits: "Créditos de fotos",
     made: "Software a la medida",
   },
   service: {
@@ -141,7 +141,7 @@ const es = {
     tierCta: "Consultar este nivel",
     includes: "Qué incluye",
     faq: "Preguntas sobre",
-    next: "Siguiente servicio",
+    others: "Otros servicios",
     ownership: "Desarrollado desde cero. El código y los accesos son tuyos.",
   },
   contact: {
@@ -149,7 +149,6 @@ const es = {
     metaDescription:
       "Cuéntanos cómo trabaja tu empresa y te proponemos por dónde empezar. Diagnóstico gratuito para web, agentes de IA, CRM, ERP, automatización y dashboards.",
     title: "Solicita tu diagnóstico gratuito",
-    lead: "Cuéntanos cómo trabaja tu empresa hoy. Revisamos tu caso y te proponemos por dónde empezar, sin costo.",
     email: "Correo",
     phone: "WhatsApp",
     location: "Ubicación",
@@ -201,7 +200,6 @@ const es = {
   },
   blog: {
     title: "Blog",
-    lead: "Guías claras para decidir qué software necesita tu empresa y cómo implementarlo.",
     metaTitle: "Blog: CRM, ERP y automatización para empresas",
     metaDescription:
       "Guías prácticas sobre CRM a medida, ERP para pymes y automatización de procesos, escritas por el equipo de BAG Solutions.",
@@ -211,6 +209,13 @@ const es = {
     ctaTitle: "¿Lo aplicamos a tu empresa?",
     ctaLead: "Agenda un diagnóstico gratuito y te decimos por dónde empezar.",
     relatedService: "Servicio relacionado",
+  },
+  credits: {
+    title: "Créditos de fotos",
+    metaTitle: "Créditos de las fotografías",
+    by: "Foto de",
+    on: "en",
+    view: "Ver foto",
   },
   legal: {
     updated: "Última actualización",

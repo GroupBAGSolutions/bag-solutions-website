@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { PageTitle } from "@/components/PageTitle";
+import { SectionBg } from "@/components/bg/SectionBg";
 import { ClosingCta } from "@/components/home/Sections";
 import { POSTS } from "@/content/posts";
 import { isLocale, type Locale } from "@/i18n/config";
@@ -25,19 +27,17 @@ export default async function BlogPage({ params }: Props) {
   const posts = [...POSTS].sort((a, b) => b.published.localeCompare(a.published));
   return (
     <>
+      <Breadcrumbs
+        label={t.a11y.breadcrumb}
+        items={[
+          { name: t.nav.home, path: href(lang, "home") },
+          { name: t.blog.title, path: href(lang, "blog") },
+        ]}
+      />
       <section className="page-hero">
+        <SectionBg slot="blog/hero" focus="right" eager />
         <div className="wrap">
-          <Breadcrumbs
-            label={t.a11y.breadcrumb}
-            items={[
-              { name: t.nav.home, path: href(lang, "home") },
-              { name: t.blog.title, path: href(lang, "blog") },
-            ]}
-          />
-          <div className="sec-head" style={{ marginTop: 28 }}>
-            <h1 className="h1">{t.blog.title}</h1>
-            <p className="lead">{t.blog.lead}</p>
-          </div>
+          <PageTitle>{t.blog.title}</PageTitle>
           <div className="posts">
             {posts.map((p, i) => (
               <Link key={p.id} className="post-card" href={postHref(lang, p.id)} data-reveal={i % 3}>
@@ -55,7 +55,7 @@ export default async function BlogPage({ params }: Props) {
           </div>
         </div>
       </section>
-      <ClosingCta lang={lang} t={t} title={t.blog.ctaTitle} lead={t.blog.ctaLead} />
+      <ClosingCta lang={lang} t={t} title={t.blog.ctaTitle} lead={t.blog.ctaLead} bg="blog/cta" />
     </>
   );
 }

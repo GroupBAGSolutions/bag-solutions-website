@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { HeroArt } from "./HeroArt";
+import { HeroVideo } from "./HeroVideo";
 import { ProcessSteps } from "./ProcessSteps";
 import { Ill } from "@/components/ill/Ill";
+import { SectionBg, type BgFocus } from "@/components/bg/SectionBg";
 import { SERVICES } from "@/content/services";
 import { href, serviceHref } from "@/i18n/paths";
 import type { Locale } from "@/i18n/config";
@@ -12,7 +14,8 @@ const css = (i: number) => ({ "--i": i }) as React.CSSProperties;
 
 export function Hero({ lang, t }: { lang: Locale; t: Dict }) {
   return (
-    <section className="hero" aria-labelledby="hero-title">
+    <section className="hero hero-stage" data-theme="dark" aria-labelledby="hero-title">
+      <HeroVideo label={t.hero.videoLabel} />
       <div className="wrap">
         <h1 className="display" id="hero-title">
           <span className="line"><span style={css(0)}>{t.hero.l1}</span></span>{" "}
@@ -34,16 +37,26 @@ export function Hero({ lang, t }: { lang: Locale; t: Dict }) {
             </Link>
           </div>
         </div>
+        <div className="hero-show">
+          <div className="hero-show-txt">
+            <h2 className="hero-show-h" data-reveal="">{t.hero.showTitle}</h2>
+            <p data-reveal="1">{t.hero.showLead}</p>
+          </div>
+          <Link className="btn btn-primary" href={serviceHref(lang, "dash")} data-reveal="2">
+            {t.hero.showCta} <ArrowUpRight className="ic ic-go" strokeWidth={1.8} aria-hidden />
+          </Link>
+        </div>
         <HeroArt label={t.hero.artLabel} />
       </div>
     </section>
   );
 }
 
-export function ServiceCards({ lang, t, as: H = "h3" }: { lang: Locale; t: Dict; as?: "h2" | "h3" }) {
+export function ServiceCards({ lang, t, as: H = "h3", exclude }: { lang: Locale; t: Dict; as?: "h2" | "h3"; exclude?: string }) {
+  const list = exclude ? SERVICES.filter((s) => s.id !== exclude) : SERVICES;
   return (
-    <div className="cards">
-      {SERVICES.map((s, i) => (
+    <div className={list.length % 3 ? "cards cards-5" : "cards"}>
+      {list.map((s, i) => (
         <Link key={s.id} className="card" href={serviceHref(lang, s.id)} data-reveal={i % 3}>
           <div className="card-art">
             <Ill kind={s.id} labels={t.ill} />
@@ -64,10 +77,10 @@ export function ServiceCards({ lang, t, as: H = "h3" }: { lang: Locale; t: Dict;
 export function ServicesSection({ lang, t }: { lang: Locale; t: Dict }) {
   return (
     <section className="services" id="services" aria-labelledby="svc-title">
+      <SectionBg slot="home/services" focus="top" />
       <div className="wrap">
         <div className="sec-head">
           <h2 className="h2" id="svc-title" data-reveal="">{t.services.title}</h2>
-          <p className="lead" data-reveal="1">{t.services.lead}</p>
         </div>
         <ServiceCards lang={lang} t={t} />
       </div>
@@ -75,24 +88,31 @@ export function ServicesSection({ lang, t }: { lang: Locale; t: Dict }) {
   );
 }
 
-export function ProcessSection({ t, id = "process" }: { t: Dict; id?: string }) {
+export function ProcessSection({ t, id = "process", bg }: { t: Dict; id?: string; bg?: string }) {
   return (
     <section className="process" id={id} aria-labelledby="pr-title">
+      {bg && <SectionBg slot={bg} focus="left" />}
       <div className="wrap process-grid">
-        <div className="process-head">
-          <h2 className="h2" id="pr-title" data-reveal="">{t.process.title}</h2>
-          <p className="lead" data-reveal="1">{t.process.lead}</p>
-        </div>
-        <ProcessSteps steps={t.process.steps} receives={t.process.receives} />
+        <ProcessSteps
+          steps={t.process.steps}
+          receives={t.process.receives}
+          head={
+            <>
+              <h2 className="h2" id="pr-title" data-reveal="">{t.process.title}</h2>
+              <p className="lead" data-reveal="1">{t.process.lead}</p>
+            </>
+          }
+        />
       </div>
     </section>
   );
 }
 
-export function AboutSection({ t, withValues = true, headingLevel = 2 }: { t: Dict; withValues?: boolean; headingLevel?: 1 | 2 }) {
+export function AboutSection({ t, withValues = true, headingLevel = 2, bg }: { t: Dict; withValues?: boolean; headingLevel?: 1 | 2; bg?: string }) {
   const H = headingLevel === 1 ? "h1" : "h2";
   return (
     <section className="about" id="about" aria-labelledby="ab-title">
+      {bg && <SectionBg slot={bg} focus="right" />}
       <div className="wrap">
         <div className="about-grid">
           <H className="h2" id="ab-title" data-reveal="">{t.about.title}</H>
@@ -118,17 +138,18 @@ export function AboutSection({ t, withValues = true, headingLevel = 2 }: { t: Di
   );
 }
 
-export function FaqSection({ title, lead, items, id = "faq" }: { title: string; lead?: string; items: readonly (readonly [string, string])[] | string[][]; id?: string }) {
+export function FaqSection({ title, lead, items, id = "faq", bg, bgFocus = "left" }: { title: string; lead?: string; items: readonly (readonly [string, string])[] | string[][]; id?: string; bg?: string; bgFocus?: BgFocus }) {
   return (
     <section className="faq" id={id} aria-labelledby={`${id}-title`}>
+      {bg && <SectionBg slot={bg} focus={bgFocus} />}
       <div className="wrap faq-grid">
         <div className="faq-head">
           <h2 className="h2" id={`${id}-title`} data-reveal="">{title}</h2>
           {lead && <p className="lead" data-reveal="1">{lead}</p>}
         </div>
         <div className="faq-list">
-          {items.map(([q, a]) => (
-            <details key={q} className="faq-item">
+          {items.map(([q, a], i) => (
+            <details key={q} className="faq-item" data-reveal={i}>
               <summary>
                 {q}
                 <Plus className="ic" strokeWidth={1.8} aria-hidden />
@@ -142,9 +163,10 @@ export function FaqSection({ title, lead, items, id = "faq" }: { title: string; 
   );
 }
 
-export function ClosingCta({ lang, t, title, lead }: { lang: Locale; t: Dict; title?: string; lead?: string }) {
+export function ClosingCta({ lang, t, title, lead, bg }: { lang: Locale; t: Dict; title?: string; lead?: string; bg?: string }) {
   return (
     <section className="cta-final" aria-labelledby="cta-title">
+      {bg && <SectionBg slot={bg} focus="center" />}
       <div className="wrap">
         <h2 className="giant" id="cta-title" data-reveal="">{title ?? t.closing.title}</h2>
         <div className="cta-row" data-reveal="1">

@@ -4,10 +4,12 @@ import { notFound } from "next/navigation";
 import { ArrowUpRight, Check } from "lucide-react";
 import type { Service as ServiceLd, WithContext } from "schema-dts";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { PageTitle } from "@/components/PageTitle";
+import { SectionBg } from "@/components/bg/SectionBg";
 import { JsonLd } from "@/components/JsonLd";
 import { ServiceDemo } from "@/components/demos/Demos";
 import { ErpBuilder } from "@/components/demos/ErpBuilder";
-import { ClosingCta, FaqSection } from "@/components/home/Sections";
+import { ClosingCta, FaqSection, ServiceCards } from "@/components/home/Sections";
 import { ERP_MODULES } from "@/content/erp";
 import { SERVICES, serviceBySlug } from "@/content/services";
 import { SITE } from "@/content/site";
@@ -45,8 +47,6 @@ export default async function ServicePage({ params }: Props) {
   const s = serviceBySlug(lang, slug);
   if (!s) notFound();
   const t = getDict(lang);
-  const i = SERVICES.indexOf(s);
-  const next = SERVICES[(i + 1) % SERVICES.length];
   const faq = s.faq[lang];
 
   const ld: WithContext<ServiceLd> = {
@@ -71,17 +71,18 @@ export default async function ServicePage({ params }: Props) {
 
   return (
     <>
+      <Breadcrumbs
+        label={t.a11y.breadcrumb}
+        items={[
+          { name: t.nav.home, path: href(lang, "home") },
+          { name: t.nav.services, path: href(lang, "services") },
+          { name: s.name[lang], path: serviceHref(lang, s.id) },
+        ]}
+      />
       <section className="page-hero">
+        <SectionBg slot={`svc/${s.id}/hero`} focus="right" eager />
         <div className="wrap">
-          <Breadcrumbs
-            label={t.a11y.breadcrumb}
-            items={[
-              { name: t.nav.home, path: href(lang, "home") },
-              { name: t.nav.services, path: href(lang, "services") },
-              { name: s.name[lang], path: serviceHref(lang, s.id) },
-            ]}
-          />
-          <h1 className="h1 sv-title">{s.seoTitle[lang]}</h1>
+          <PageTitle>{s.seoTitle[lang]}</PageTitle>
           <div className="sv-meta">
             <p className="lead">{s.lead[lang]}</p>
             <div className="sv-aside">
@@ -105,6 +106,7 @@ export default async function ServicePage({ params }: Props) {
       </section>
 
       <section className="sv-sec" aria-labelledby="inc-title">
+        <SectionBg slot={`svc/${s.id}/incl`} focus="left" />
         <div className="wrap">
           <h2 className="h2" id="inc-title" data-reveal="">{t.service.includes}</h2>
           <ul className="incl-grid">
@@ -120,6 +122,7 @@ export default async function ServicePage({ params }: Props) {
 
       {s.tiers && (
         <section className="sv-sec" aria-labelledby="tiers-title">
+          <SectionBg slot={`svc/${s.id}/tiers`} focus="top" />
           <div className="wrap">
             <div className="sec-head">
               <h2 className="h2" id="tiers-title" data-reveal="">{t.service.tiers}</h2>
@@ -128,7 +131,6 @@ export default async function ServicePage({ params }: Props) {
             <ol className="tiers">
               {s.tiers[lang].map(([name, desc], k) => (
                 <li key={name} data-reveal={k}>
-                  <span className="mono">0{k + 1}</span>
                   <h3 className="h3">{name}</h3>
                   <p>{desc}</p>
                   <Link className="tier-go" href={`${contact}?s=${s.id}&n=${k}`}>
@@ -141,21 +143,17 @@ export default async function ServicePage({ params }: Props) {
         </section>
       )}
 
-      <FaqSection id="service-faq" title={`${t.service.faq} ${s.name[lang]}`} items={faq} />
+      <FaqSection id="service-faq" title={`${t.service.faq} ${s.name[lang]}`} items={faq} bg={`svc/${s.id}/faq`} />
 
-      <section className="wrap">
-        <div className="sv-next">
-          <Link href={serviceHref(lang, next.id)}>
-            <span>
-              <span className="mono">{t.service.next}</span>
-              <span className="h2" style={{ display: "block" }}>{next.name[lang]}</span>
-            </span>
-            <ArrowUpRight className="ic" strokeWidth={1.6} aria-hidden />
-          </Link>
+      <section className="sv-sec sv-others" aria-labelledby="others-title">
+        <SectionBg slot={`svc/${s.id}/others`} focus="right" />
+        <div className="wrap">
+          <h2 className="h2" id="others-title" data-reveal="">{t.service.others}</h2>
+          <ServiceCards lang={lang} t={t} exclude={s.id} />
         </div>
       </section>
 
-      <ClosingCta lang={lang} t={t} />
+      <ClosingCta lang={lang} t={t} bg={`svc/${s.id}/cta`} />
       <JsonLd data={[ld, faqLd(faq)]} />
     </>
   );

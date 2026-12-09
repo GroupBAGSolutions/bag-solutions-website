@@ -13,7 +13,11 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   reactCompiler: true,
   poweredByHeader: false,
-  images: { formats: ["image/avif", "image/webp"] },
+  images: {
+    formats: ["image/avif", "image/webp"],
+    // Fotos de Unsplash (src/lib/unsplash.ts). UnsplashImage usa su propio loader; esto cubre usos con el loader por defecto.
+    remotePatterns: [new URL("https://images.unsplash.com/**")],
+  },
   turbopack: {
     rules: {
       "*.css": {

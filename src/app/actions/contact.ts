@@ -44,12 +44,12 @@ export async function sendContact(input: ContactInput): Promise<ContactResult> {
     ["Idioma", d.lang.toUpperCase()],
   ];
   const text = `${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\nMensaje:\n${d.message}`;
-  const html = `<div style="font-family:system-ui,sans-serif;font-size:15px;line-height:1.5;color:#0A1428">
+  const html = `<div style="font-family:system-ui,sans-serif;font-size:15px;line-height:1.5;color:#0B0720">
 <h2 style="margin:0 0 16px;font-weight:600">Nueva solicitud de diagnóstico</h2>
 <table style="border-collapse:collapse">${rows
-    .map(([k, v]) => `<tr><td style="padding:4px 16px 4px 0;color:#5E6D86">${k}</td><td style="padding:4px 0">${esc(v)}</td></tr>`)
+    .map(([k, v]) => `<tr><td style="padding:4px 16px 4px 0;color:#594C73">${k}</td><td style="padding:4px 0">${esc(v)}</td></tr>`)
     .join("")}</table>
-<p style="margin:20px 0 6px;color:#5E6D86">Mensaje</p>
+<p style="margin:20px 0 6px;color:#594C73">Mensaje</p>
 <p style="margin:0;white-space:pre-wrap">${esc(d.message)}</p></div>`;
 
   const key = process.env.RESEND_API_KEY;

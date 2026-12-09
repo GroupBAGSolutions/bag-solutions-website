@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { PageTitle } from "@/components/PageTitle";
+import { SectionBg } from "@/components/bg/SectionBg";
 import { ClosingCta, ProcessSection, ServiceCards } from "@/components/home/Sections";
 import { isLocale, type Locale } from "@/i18n/config";
 import { getDict } from "@/i18n/dictionaries";
@@ -20,24 +22,22 @@ export default async function ServicesPage({ params }: Props) {
   const t = getDict(lang);
   return (
     <>
+      <Breadcrumbs
+        label={t.a11y.breadcrumb}
+        items={[
+          { name: t.nav.home, path: href(lang, "home") },
+          { name: t.nav.services, path: href(lang, "services") },
+        ]}
+      />
       <section className="page-hero">
+        <SectionBg slot="services/hero" focus="right" eager />
         <div className="wrap">
-          <Breadcrumbs
-            label={t.a11y.breadcrumb}
-            items={[
-              { name: t.nav.home, path: href(lang, "home") },
-              { name: t.nav.services, path: href(lang, "services") },
-            ]}
-          />
-          <div className="sec-head" style={{ marginTop: 28 }}>
-            <h1 className="h1">{t.services.indexTitle}</h1>
-            <p className="lead">{t.services.indexLead}</p>
-          </div>
+          <PageTitle>{t.services.indexTitle}</PageTitle>
           <ServiceCards lang={lang} t={t} as="h2" />
         </div>
       </section>
-      <ProcessSection t={t} />
-      <ClosingCta lang={lang} t={t} />
+      <ProcessSection t={t} bg="services/process" />
+      <ClosingCta lang={lang} t={t} bg="services/cta" />
     </>
   );
 }
