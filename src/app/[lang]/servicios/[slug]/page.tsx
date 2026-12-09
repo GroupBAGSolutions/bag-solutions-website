@@ -82,6 +82,7 @@ export default async function ServicePage({ params }: Props) {
         <div className="wrap">
           <PageTitle>{s.seoTitle[lang]}</PageTitle>
           <div className="sv-meta">
+            <p className="lead">{s.lead[lang]}</p>
             <div className="sv-aside">
               <span className="mono">{t.service.free}</span>
               <strong>{t.service.freeValue}</strong>
@@ -126,7 +127,6 @@ export default async function ServicePage({ params }: Props) {
             <ol className="tiers">
               {s.tiers[lang].map(([name, desc], k) => (
                 <li key={name} data-reveal={k}>
-                  <span className="mono">0{k + 1}</span>
                   <h3 className="h3">{name}</h3>
                   <p>{desc}</p>
                   <Link className="tier-go" href={`${contact}?s=${s.id}&n=${k}`}>
