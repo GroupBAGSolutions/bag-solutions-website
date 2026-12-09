@@ -59,7 +59,6 @@ const en: Dict = {
   },
   services: {
     title: "What we do",
-    lead: "Six services across three pillars: digital presence, smart sales, and operations and data.",
     more: "Learn more",
     indexTitle: "Tailor-made technology services",
     indexMetaTitle: "Services: web, AI agents, CRM, ERP, automation and dashboards",

@@ -57,7 +57,6 @@ const es = {
   },
   services: {
     title: "Qué hacemos",
-    lead: "Seis servicios en tres pilares: presencia digital, ventas inteligentes y operación y datos.",
     more: "Saber más",
     indexTitle: "Servicios de tecnología a la medida",
     indexMetaTitle: "Servicios: web, agentes de IA, CRM, ERP, automatización y dashboards",
