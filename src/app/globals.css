@@ -61,7 +61,7 @@
   color-scheme: light;
   --bg: #f2e9ff; --surface: #fbf8ff; --surface-2: #e8dcfa; --raise: #ffffff;
   --line: #ddccf5; --line-2: #c3aceb;
-  --ink: #0b0720; --ink-2: #46395f; --ink-3: #594c73;
+  --ink: #0b0720; --ink-2: #46395f; --ink-3: #594c73; --ink-body: #2a2240;
   --accent: #6a2fc8; --accent-ink: #6a2fc8; --accent-soft: #e4d5ff;
   --btn: #6a2fc8; --btn-hover: #9d71e8; --on-accent: #ffffff; --on-btn-hover: #0b0720; --on-fill: #ffffff;
   --focus: #9d71e8;
@@ -75,7 +75,7 @@
   color-scheme: dark;
   --bg: #0b0720; --surface: #1a0f3b; --surface-2: #25134d; --raise: #2e1a5c;
   --line: rgba(209, 184, 255, 0.15); --line-2: #4a3a78;
-  --ink: #f2e9ff; --ink-2: #d1b8ff; --ink-3: #b49bdf;
+  --ink: #f2e9ff; --ink-2: #d1b8ff; --ink-3: #b49bdf; --ink-body: #e4dcf2;
   --accent: #9d71e8; --accent-ink: #c4a3ff; --accent-soft: #33206b;
   --btn: #6a2fc8; --btn-hover: #9d71e8; --on-accent: #ffffff; --on-btn-hover: #0b0720; --on-fill: #0b0720;
   --focus: #d1b8ff;
@@ -265,6 +265,12 @@
     .cards { grid-template-columns: repeat(12, minmax(0, 1fr)); margin-top: 64px; }
     .card { grid-column: span 4; }
   }
+  /* 5 tarjetas (otros servicios): tablet 2+2+1 con la última horizontal · desktop 2+3 */
+  @media (min-width: 768px) and (max-width: 1199px) {
+    .cards-5 .card:last-child { grid-column: 1/-1; flex-direction: row; }
+    .cards-5 .card:last-child .card-art { flex: 0 0 50%; border-bottom: 0; border-right: 1px solid var(--line); }
+  }
+  @media (min-width: 1200px) { .cards-5 .card:nth-child(-n + 2) { grid-column: span 6; } }
   .card { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); overflow: hidden; transition: border-color 0.25s; }
   .card-art { aspect-ratio: 16/10; background: var(--surface-2); border-bottom: 1px solid var(--line); }
   .card-body { flex: 1; display: grid; gap: 8px; align-content: start; padding: 20px 20px 24px; }
@@ -610,22 +616,41 @@
   /* ---------- Páginas internas ---------- */
   .page-hero { padding-top: calc(var(--nav-h) + 40px); }
   @media (min-width: 768px) { .page-hero { padding-top: calc(var(--nav-h) + 56px); } }
-  .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font: 400 13px/1.4 var(--f-mono); color: var(--ink-3); }
-  .crumbs a { color: var(--ink-2); }
+
+  /* Migas de pan: segunda fila del nav, fija durante el scroll (36/40px, mono 12px).
+     Transparente arriba; con el nav en "scrolled" comparte su vidrio y el borde pasa a la barra. */
+  .crumbs-bar {
+    position: sticky; top: var(--nav-h); z-index: 40; margin-top: var(--nav-h);
+    border-bottom: 1px solid transparent; transition: background-color 0.25s, border-color 0.25s;
+  }
+  body:has(.nav.scrolled) .crumbs-bar {
+    background: var(--nav-glass); border-color: var(--line);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  }
+  body:has(.crumbs-bar) .nav.scrolled { border-bottom-color: transparent; }
+  html:has(.crumbs-bar) { scroll-padding-top: calc(var(--nav-h) + 64px); }
+  .crumbs { display: flex; align-items: center; gap: 10px; height: 36px; white-space: nowrap; font: 400 12px/1 var(--f-mono); color: var(--ink-3); }
+  @media (min-width: 768px) { .crumbs { height: 40px; } }
+  .crumbs li { flex: none; }
+  .crumbs li[aria-current] { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .crumbs a { color: var(--ink-2); transition: color 0.2s; }
   .crumbs a:hover { color: var(--ink); }
   .crumbs li + li::before { content: "/"; margin-right: 10px; color: var(--line-2); }
-  .crumbs ol { display: contents; }
-  .crumbs li { display: inline-flex; }
-  .sv-title { margin-top: 28px; max-width: 16ch; }
+  .crumbs-bar + .page-hero, .crumbs-bar + .ct { padding-top: 32px; }
+  @media (min-width: 768px) { .crumbs-bar + .page-hero, .crumbs-bar + .ct { padding-top: 48px; } }
+
+  /* Título de página: máximo 2 líneas. Tamaño = ancho del contenedor × 3.3 / caracteres, tope --fs-h1
+     (3.4 medido como límite seguro en 360-1440px para todos los títulos ES/EN). */
+  .pt { container-type: inline-size; }
+  .pt-h { font-size: min(var(--fs-h1), calc(100cqi * 3.3 / var(--chars))); }
+
   .sv-meta { margin-top: 32px; display: grid; gap: 28px; }
   @media (min-width: 768px) {
     .sv-meta { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: var(--gap); }
-    .sv-meta .lead { grid-column: 1/6; }
     .sv-aside { grid-column: 6/9; }
   }
   @media (min-width: 1200px) {
     .sv-meta { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-    .sv-meta .lead { grid-column: 1/7; }
     .sv-aside { grid-column: 9/13; }
   }
   .sv-aside { display: grid; gap: 6px; align-content: start; }
@@ -640,11 +665,6 @@
   .incl-grid li { display: flex; gap: 14px; align-items: start; padding: 24px 0; border-top: 1px solid var(--line); }
   .incl-grid li .ic { flex: none; margin-top: 4px; font-size: 20px; color: var(--accent-ink); }
   .incl-grid p { font-size: 19px; line-height: 1.4; letter-spacing: -0.01em; color: var(--ink); }
-  .sv-next { margin-top: var(--sec); border-top: 1px solid var(--line); }
-  .sv-next a { display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%; padding: 40px 0 var(--sec); }
-  .sv-next .mono { display: block; margin-bottom: 10px; }
-  .sv-next .ic { font-size: 40px; color: var(--accent-ink); transition: transform 0.3s var(--ease-out); }
-  .sv-next a:hover .ic { transform: translate(4px, -4px); }
   .tiers { margin-top: 40px; display: grid; gap: 0 var(--gap); }
   @media (min-width: 768px) { .tiers { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .tiers li { display: grid; gap: 10px; align-content: start; padding: 28px 0; border-top: 1px solid var(--line); }
@@ -661,8 +681,6 @@
     .ct-intro { grid-column: 1/6; }
     .ct-form { grid-column: 7/13; }
   }
-  .ct-intro .h1 { margin-top: 28px; }
-  .ct-intro .lead { margin-top: 24px; }
   .ct-direct { margin-top: 40px; display: grid; gap: 8px 24px; grid-template-columns: auto 1fr; font-size: 15px; }
   .ct-direct dt { color: var(--ink-3); }
   .ct-direct dd { color: var(--ink); }
@@ -724,32 +742,10 @@
   .post-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; font: 400 12px/1.4 var(--f-mono); color: var(--ink-3); }
   .article { padding-bottom: var(--sec); }
   .article-head { max-width: 820px; }
-  .article-head .h1 { margin-top: 28px; font-size: clamp(36px, 5.2vw, 64px); }
   .article-head .lead { margin-top: 24px; max-width: 60ch; }
   .article-head .post-meta { margin-top: 24px; }
   .article-body { margin-top: 56px; max-width: 720px; }
 
-  .prose-bag {
-    --tw-prose-body: var(--ink-2);
-    --tw-prose-headings: var(--ink);
-    --tw-prose-lead: var(--ink-2);
-    --tw-prose-links: var(--accent-ink);
-    --tw-prose-bold: var(--ink);
-    --tw-prose-counters: var(--ink-3);
-    --tw-prose-bullets: var(--accent);
-    --tw-prose-hr: var(--line);
-    --tw-prose-quotes: var(--ink);
-    --tw-prose-quote-borders: var(--accent);
-    --tw-prose-captions: var(--ink-3);
-    --tw-prose-code: var(--ink);
-    --tw-prose-th-borders: var(--line-2);
-    --tw-prose-td-borders: var(--line);
-    font-size: 17px;
-    line-height: 1.7;
-  }
-  .prose-bag :where(h2) { font-weight: 500; letter-spacing: -0.02em; }
-  .prose-bag :where(h3) { font-weight: 500; letter-spacing: -0.01em; }
-  .prose-bag :where(a) { text-underline-offset: 3px; }
 
   /* ---------- Consentimiento de cookies ---------- */
   .consent {
@@ -776,3 +772,28 @@
   }
   html { scroll-behavior: auto !important; }
 }
+
+/* ---------- Texto de lectura (páginas legales y blog) ----------
+   Fuera de @layer: el plugin de tipografía define sus --tw-prose-* en una capa posterior
+   y ganaría a cualquier regla dentro de @layer components. */
+.prose-bag {
+  --tw-prose-body: var(--ink-body);
+  --tw-prose-headings: var(--ink);
+  --tw-prose-lead: var(--ink-body);
+  --tw-prose-links: var(--accent-ink);
+  --tw-prose-bold: var(--ink);
+  --tw-prose-counters: var(--accent-ink);
+  --tw-prose-bullets: var(--accent);
+  --tw-prose-hr: var(--line);
+  --tw-prose-quotes: var(--ink);
+  --tw-prose-quote-borders: var(--accent);
+  --tw-prose-captions: var(--ink-3);
+  --tw-prose-code: var(--ink);
+  --tw-prose-th-borders: var(--line-2);
+  --tw-prose-td-borders: var(--line);
+  font-size: 17px;
+  line-height: 1.7;
+}
+.prose-bag :where(h2) { font-weight: 500; letter-spacing: -0.02em; }
+.prose-bag :where(h3) { font-weight: 500; letter-spacing: -0.01em; }
+.prose-bag :where(a) { text-underline-offset: 3px; }
