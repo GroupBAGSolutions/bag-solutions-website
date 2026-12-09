@@ -68,7 +68,6 @@ export function ServicesSection({ lang, t }: { lang: Locale; t: Dict }) {
       <div className="wrap">
         <div className="sec-head">
           <h2 className="h2" id="svc-title" data-reveal="">{t.services.title}</h2>
-          <p className="lead" data-reveal="1">{t.services.lead}</p>
         </div>
         <ServiceCards lang={lang} t={t} />
       </div>
