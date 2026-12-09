@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { PageTitle } from "@/components/PageTitle";
 import { AboutSection, ClosingCta, FaqSection, ProcessSection } from "@/components/home/Sections";
 import { JsonLd } from "@/components/JsonLd";
 import { isLocale, type Locale } from "@/i18n/config";
@@ -22,17 +23,16 @@ export default async function AboutPage({ params }: Props) {
   const faq = t.faq.items.slice(2, 6);
   return (
     <>
+      <Breadcrumbs
+        label={t.a11y.breadcrumb}
+        items={[
+          { name: t.nav.home, path: href(lang, "home") },
+          { name: t.nav.about, path: href(lang, "about") },
+        ]}
+      />
       <section className="page-hero">
         <div className="wrap">
-          <Breadcrumbs
-            label={t.a11y.breadcrumb}
-            items={[
-              { name: t.nav.home, path: href(lang, "home") },
-              { name: t.nav.about, path: href(lang, "about") },
-            ]}
-          />
-          <h1 className="h1 sv-title">{t.nav.about}</h1>
-          <p className="lead" style={{ marginTop: 28 }}>{t.about.pageLead}</p>
+          <PageTitle>{t.nav.about}</PageTitle>
         </div>
       </section>
       <AboutSection t={t} />

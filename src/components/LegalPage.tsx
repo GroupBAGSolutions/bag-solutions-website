@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { PageTitle } from "@/components/PageTitle";
 import { LEGAL, LEGAL_UPDATED, type LegalKey } from "@/content/legal";
 import { isLocale, type Locale } from "@/i18n/config";
 import { formatDate } from "@/lib/format";
@@ -19,7 +20,7 @@ export async function LegalPage({ k, lang }: { k: LegalKey; lang: string }) {
   const { default: Content } = await doc.load[lang]();
   const date = formatDate(LEGAL_UPDATED, lang);
   return (
-    <article className="wrap page-hero article">
+    <>
       <Breadcrumbs
         label={t.a11y.breadcrumb}
         items={[
@@ -27,16 +28,18 @@ export async function LegalPage({ k, lang }: { k: LegalKey; lang: string }) {
           { name: doc.title[lang], path: href(lang, k) },
         ]}
       />
-      <header className="article-head">
-        <h1 className="h1">{doc.title[lang]}</h1>
-        <p className="post-meta">
-          <span>{t.legal.updated}: <time dateTime={LEGAL_UPDATED}>{date}</time></span>
-          <span>{t.legal.draft}</span>
-        </p>
-      </header>
-      <div className="article-body prose prose-bag">
-        <Content />
-      </div>
-    </article>
+      <article className="wrap page-hero article">
+        <header className="article-head">
+          <PageTitle>{doc.title[lang]}</PageTitle>
+          <p className="post-meta">
+            <span>{t.legal.updated}: <time dateTime={LEGAL_UPDATED}>{date}</time></span>
+            <span>{t.legal.draft}</span>
+          </p>
+        </header>
+        <div className="article-body prose prose-bag">
+          <Content />
+        </div>
+      </article>
+    </>
   );
 }

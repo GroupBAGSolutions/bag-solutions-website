@@ -60,8 +60,6 @@ const es = {
     lead: "Seis servicios en tres pilares: presencia digital, ventas inteligentes y operación y datos.",
     more: "Saber más",
     indexTitle: "Servicios de tecnología a la medida",
-    indexLead:
-      "Cada servicio se ofrece en tres niveles: Esencial, Profesional y Empresarial. El ERP se arma por módulos. Elige un servicio para ver una demo interactiva.",
     indexMetaTitle: "Servicios: web, agentes de IA, CRM, ERP, automatización y dashboards",
     indexMetaDescription:
       "Ecosistemas web, agentes de ventas con IA, CRM, ERP por módulos, automatización de procesos y dashboards interactivos. Demos y diagnóstico gratuito.",
@@ -91,8 +89,6 @@ const es = {
     metaTitle: "Nosotros: equipo de desarrollo de software a medida",
     metaDescription:
       "Somos BAG Solutions, un equipo de desarrollo de software a medida en Valencia, Venezuela. Construimos desde cero y el código es del cliente.",
-    pageLead:
-      "Desarrollamos software desde cero para empresas que necesitan ordenar su operación. Trabajamos de forma remota y nos reunimos en persona en Valencia, Carabobo.",
     how: "Cómo trabajamos",
     noTitle: "Lo que no hacemos",
     no: [
@@ -141,7 +137,7 @@ const es = {
     tierCta: "Consultar este nivel",
     includes: "Qué incluye",
     faq: "Preguntas sobre",
-    next: "Siguiente servicio",
+    others: "Otros servicios",
     ownership: "Desarrollado desde cero. El código y los accesos son tuyos.",
   },
   contact: {
@@ -149,7 +145,6 @@ const es = {
     metaDescription:
       "Cuéntanos cómo trabaja tu empresa y te proponemos por dónde empezar. Diagnóstico gratuito para web, agentes de IA, CRM, ERP, automatización y dashboards.",
     title: "Solicita tu diagnóstico gratuito",
-    lead: "Cuéntanos cómo trabaja tu empresa hoy. Revisamos tu caso y te proponemos por dónde empezar, sin costo.",
     email: "Correo",
     phone: "WhatsApp",
     location: "Ubicación",
@@ -201,7 +196,6 @@ const es = {
   },
   blog: {
     title: "Blog",
-    lead: "Guías claras para decidir qué software necesita tu empresa y cómo implementarlo.",
     metaTitle: "Blog: CRM, ERP y automatización para empresas",
     metaDescription:
       "Guías prácticas sobre CRM a medida, ERP para pymes y automatización de procesos, escritas por el equipo de BAG Solutions.",

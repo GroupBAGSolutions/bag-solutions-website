@@ -62,8 +62,6 @@ const en: Dict = {
     lead: "Six services across three pillars: digital presence, smart sales, and operations and data.",
     more: "Learn more",
     indexTitle: "Tailor-made technology services",
-    indexLead:
-      "Every service comes in three tiers: Essential, Professional and Enterprise. The ERP is built by modules. Pick a service to try an interactive demo.",
     indexMetaTitle: "Services: web, AI agents, CRM, ERP, automation and dashboards",
     indexMetaDescription:
       "Web ecosystems, AI sales agents, CRM, modular ERP, process automation and interactive dashboards. Demos and a free assessment.",
@@ -93,8 +91,6 @@ const en: Dict = {
     metaTitle: "About us: a custom software development team",
     metaDescription:
       "We are BAG Solutions, a custom software development team in Valencia, Venezuela. We build from scratch and our clients own the code.",
-    pageLead:
-      "We build software from scratch for companies that need to organize their operations. We work remotely and meet in person in Valencia, Carabobo.",
     how: "How we work",
     noTitle: "What we don’t do",
     no: [
@@ -143,7 +139,7 @@ const en: Dict = {
     tierCta: "Ask about this tier",
     includes: "What’s included",
     faq: "Questions about",
-    next: "Next service",
+    others: "Other services",
     ownership: "Built from scratch. You own the code and all access.",
   },
   contact: {
@@ -151,7 +147,6 @@ const en: Dict = {
     metaDescription:
       "Tell us how your company works and we’ll suggest where to start. Free assessment for web, AI agents, CRM, ERP, automation and dashboards.",
     title: "Request your free assessment",
-    lead: "Tell us how your company works today. We’ll review your case and suggest where to start, at no cost.",
     email: "Email",
     phone: "WhatsApp",
     location: "Location",
@@ -203,7 +198,6 @@ const en: Dict = {
   },
   blog: {
     title: "Blog",
-    lead: "Clear guides to decide what software your company needs and how to implement it.",
     metaTitle: "Blog: CRM, ERP and automation for businesses",
     metaDescription:
       "Practical guides on custom CRM, ERP for small businesses and process automation, written by the BAG Solutions team.",

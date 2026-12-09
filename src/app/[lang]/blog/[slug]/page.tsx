@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { BlogPosting, WithContext } from "schema-dts";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { PageTitle } from "@/components/PageTitle";
 import { JsonLd } from "@/components/JsonLd";
 import { ClosingCta } from "@/components/home/Sections";
 import { POSTS, postBySlug } from "@/content/posts";
@@ -65,17 +66,17 @@ export default async function PostPage({ params }: Props) {
 
   return (
     <>
+      <Breadcrumbs
+        label={t.a11y.breadcrumb}
+        items={[
+          { name: t.nav.home, path: href(lang, "home") },
+          { name: t.blog.title, path: href(lang, "blog") },
+          { name: p.title[lang], path: postHref(lang, p.id) },
+        ]}
+      />
       <article className="wrap page-hero article">
-        <Breadcrumbs
-          label={t.a11y.breadcrumb}
-          items={[
-            { name: t.nav.home, path: href(lang, "home") },
-            { name: t.blog.title, path: href(lang, "blog") },
-            { name: p.title[lang], path: postHref(lang, p.id) },
-          ]}
-        />
         <header className="article-head">
-          <h1 className="h1">{p.title[lang]}</h1>
+          <PageTitle>{p.title[lang]}</PageTitle>
           <p className="lead">{p.description[lang]}</p>
           <p className="post-meta">
             <span>{t.blog.published} <time dateTime={p.published}>{formatDate(p.published, lang)}</time></span>

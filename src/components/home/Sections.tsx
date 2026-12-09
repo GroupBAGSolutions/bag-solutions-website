@@ -40,10 +40,11 @@ export function Hero({ lang, t }: { lang: Locale; t: Dict }) {
   );
 }
 
-export function ServiceCards({ lang, t, as: H = "h3" }: { lang: Locale; t: Dict; as?: "h2" | "h3" }) {
+export function ServiceCards({ lang, t, as: H = "h3", exclude }: { lang: Locale; t: Dict; as?: "h2" | "h3"; exclude?: string }) {
+  const list = exclude ? SERVICES.filter((s) => s.id !== exclude) : SERVICES;
   return (
-    <div className="cards">
-      {SERVICES.map((s, i) => (
+    <div className={list.length % 3 ? "cards cards-5" : "cards"}>
+      {list.map((s, i) => (
         <Link key={s.id} className="card" href={serviceHref(lang, s.id)} data-reveal={i % 3}>
           <div className="card-art">
             <Ill kind={s.id} labels={t.ill} />
